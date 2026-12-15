@@ -1,154 +1,255 @@
-import { ArrowUpRight } from "lucide-react";
-import { FaGithub } from "react-icons/fa6";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { Link } from "react-scroll";
+import Button from "../Components/Button";
+import { BlurFade } from "@/components/ui/blur-fade";
 
 const Projects = () => {
+  // Live Shopify client projects ka data
+  // Image paths (/project1.png etc.) ko public folder mein apni store screenshots se replace kar lena
   const projects = [
     {
-      title: "Shop Now — E-Commerce",
+      category: "Shopify Plus • Multi-Store Ecosystem",
+      title: "HairMax",
+      subtitle: "Hair Health & Wellness D2C, USA (4 Live Sites)",
+      domain: "hairmax.com",
       description:
-        "A responsive e-commerce application with product browsing, categories, search, filtering, product details, cart management, authentication, pagination, and persistent cart data using local storage.",
-      image: "/project1.png",
-      tags: ["React", "JavaScript", "Tailwind CSS", "React Router", "Clerk"],
-      link: "https://shop-now-e-comm-pro.vercel.app/",
-      github: "https://github.com/abdullah1-ai/shop-now",
-    },
-
-    {
-      title: "Admin Dashboard",
-      description:
-        "A responsive admin dashboard with data visualization, multiple dashboard pages, theme customization, sidebar navigation, settings, reusable UI components, and persistent theme preferences that remain saved after page refresh.",
-      image: "/project2.png",
-      tags: [
-        "React",
-        "JavaScript",
-        "Tailwind CSS",
-        "Syncfusion",
-        "React Router",
+        "Led full-cycle Shopify development and zero-downtime deployments for 2+ years across HairMax’s 4-site ecosystem—hairmax.com, hairmaxdirect.com, myhairmax.com, and centerforhairhealth.org.",
+      highlights: [
+        "Built scalable Online Store 2.0 templates, custom sections, and conversion-focused storefront features",
+        "Configured GA4, GTM, Shopify Custom Pixels, Klaviyo, and GMC for accurate paid attribution",
+        "Audited Liquid templates and JS assets to improve Core Web Vitals and mobile checkout funnels",
       ],
-      link: "https://react-syncfusion-admin-dashboard.vercel.app/",
-      github:
-        "https://github.com/abdullah1-ai/react-syncfusion-admin-dashboard",
+      tags: ["Shopify Plus", "Online Store 2.0", "GA4 & Custom Pixels", "CRO"],
+      image: "/hairmax.png",
+      link: "https://hairmax.com",
     },
     {
-      title: "Multi-Step Form",
+      category: "Shopify Storefront • 1.5-Year Retention",
+      title: "Printfresh",
+      subtitle: "Lifestyle & Sleepwear Brand, USA",
+      domain: "printfresh.com",
       description:
-        "A responsive multi-step form with step-by-step navigation, form validation, error handling, progress tracking, persistent form data, reset functionality, and smooth animations.",
-      image: "/project3.png",
-      tags: ["React", "JavaScript", "Tailwind CSS", "Form Validation"],
-      link: "https://multi-step-form-weld-tau.vercel.app/",
-      github: "https://github.com/abdullah1-ai/Multi-Step-Form",
+        "Served as a core Shopify developer over an 18-month engagement, empowering the brand’s marketing and design teams with flexible, reusable storefront components.",
+      highlights: [
+        "Engineered reusable Online Store 2.0 sections and seasonal campaign templates",
+        "Translated Figma designs into pixel-perfect, mobile-first Liquid and ES6+ components",
+        "Maintained clean theme architecture with ongoing feature rollouts and bug fixes",
+      ],
+      tags: ["Shopify Liquid", "Online Store 2.0", "JSON Templates", "Mobile-First UI"],
+      image: "/printfresh.png",
+      link: "https://printfresh.com",
     },
     {
-      title: "Weather Dashboard",
+      category: "Shopify OS 2.0 • Custom Landing Pages",
+      title: "Nextrition Pet",
+      subtitle: "Pet Nutrition D2C, USA",
+      domain: "nextritionpet.com",
       description:
-        "A responsive weather dashboard with city search, current weather conditions, temperature, humidity, UV index, hourly forecasts, dynamic weather visuals, and automatic location-based weather data.",
-      image: "/project5.png",
-      tags: ["React", "JavaScript", "Tailwind CSS", "REST API"],
-      link: "https://weather-dashboard-ashy-alpha-29.vercel.app/",
-      github: "https://github.com/abdullah1-ai/Weather-Dashboard",
+        "Built high-converting custom landing pages and modular Liquid sections designed so the marketing team can launch and iterate on campaigns independently.",
+      highlights: [
+        "Developed dynamic JSON templates with flexible Shopify theme editor settings",
+        "Focused on fast page loads and clean responsive layouts across mobile and desktop",
+        "Integrated third-party e-commerce apps seamlessly without bloating theme speed",
+      ],
+      tags: ["Online Store 2.0", "Custom Landing Pages", "Liquid", "Performance"],
+      image: "/nextrition.png",
+      link: "https://nextritionpet.com",
     },
     {
-      title: "Quiz App",
+      category: "Shopify Storefront • Health & Wellness",
+      title: "Jona Health",
+      subtitle: "Microbiome & Health Tech D2C, USA",
+      domain: "jona.health",
       description:
-        "An interactive quiz application with multiple-choice questions, answer validation, progress tracking, score calculation, dynamic feedback, and a celebratory confetti animation.",
-      image: "/project6.png",
-      tags: ["React", "JavaScript", "Tailwind CSS"],
-      link: "https://react-quiz-app-sable-five.vercel.app/",
-      github: "https://github.com/abdullah1-ai/react-quiz-app",
+        "Engineered conversion-focused storefront templates and modular Liquid components tailored for a modern health-tech D2C brand.",
+      highlights: [
+        "Converted Figma prototypes into crisp, responsive HTML5, CSS3, and Liquid sections",
+        "Built dynamic JSON templates to simplify ongoing content and campaign updates",
+        "Partnered directly with designers and PMs to ship iterations on tight timelines",
+      ],
+      tags: ["Shopify Liquid", "JSON Schemas", "JavaScript (ES6+)", "Responsive UI"],
+      image: "/jona.png",
+      link: "https://jona.health",
+    },
+    {
+      category: "Shopify Engineering • Ongoing Support",
+      title: "Venta Super",
+      subtitle: "E-Commerce Storefront, International",
+      domain: "ventasuper.com",
+      description:
+        "Delivered custom theme enhancements, checkout reliability improvements, and continuous technical maintenance across desktop and mobile viewports.",
+      highlights: [
+        "Implemented custom storefront upgrades and resolved cross-device UI issues",
+        "Improved checkout stability and storefront responsiveness for higher conversion",
+        "Supported tracking, product feeds, and third-party app integrations",
+      ],
+      tags: ["Shopify Theme", "Checkout Optimization", "GMC & Tracking", "Maintenance"],
+      image: "/ventasuper.png",
+      link: "https://ventasuper.com",
     },
   ];
+
   return (
-    <section id="projects" className="relative overflow-hidden">
+    <section id="projects" className="relative overflow-hidden py-20">
+      {/* Background Glow Effects */}
       <div className="pointer-events-none absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="pointer-events-none absolute bottom-1/4 left-0 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
+
       <div className="container mx-auto px-6 relative z-10">
         <div className="py-10">
           {/* Header */}
-          <h2 className="text-2xl uppercase font-medium tracking-wide text-primary pb-6 text-center">
-            Featured Work
-          </h2>
+          <BlurFade inView direction="up" duration={0.5} delay={0.05}>
+            <h2 className="text-2xl uppercase font-medium tracking-wide text-primary pb-6 text-center">
+              Featured Work
+            </h2>
+          </BlurFade>
 
-          <h2 className="text-4xl md:text-5xl font-bold leading-tight animate-fade-in animation-delay-100 text-secondary-foreground text-center mb-2">
-            Projects that,
-            <span className="font-serif italic font-normal text-white">
-              {" "}
-              showcase my skills.
-            </span>
-          </h2>
+          <BlurFade inView direction="up" duration={0.5} delay={0.12}>
+            <h2 className="text-4xl md:text-5xl font-bold leading-tight text-secondary-foreground text-center mb-2">
+              Live Shopify stores
+              <span className="font-serif italic font-normal text-white">
+                {" "}
+                built to convert.
+              </span>
+            </h2>
+          </BlurFade>
 
-          <p className="text-muted-foreground text-sm md:text-xl text-center">
-            A selection of my recent work built with React, JavaScript, and
-            modern frontend technologies.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-12">
+          <BlurFade inView direction="up" duration={0.5} delay={0.2}>
+            <p className="text-muted-foreground text-sm md:text-xl text-center max-w-2xl mx-auto">
+              Selected US & international D2C brands engineered with Online Store
+              2.0, custom Liquid architecture, and performance-first UX.
+            </p>
+          </BlurFade>
+
+          {/* Alternating Projects List (Video Layout) */}
+          <div className="flex flex-col gap-20 lg:gap-28 pt-16 pb-8">
             {projects.map((item, index) => {
+              // Har 2nd project par image aur text ki side swap hogi
+              const isEven = index % 2 === 0;
+
               return (
                 <div
                   key={item.title}
-                  className={`glass rounded-2xl overflow-hidden relative group animate-fade-in animation-delay-${index * 100}`}
+                  className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center"
                 >
-                  <div className="relative">
-                    <img
-                      className="block w-full aspect-video object-cover transition-transform duration-700 group-hover:scale-110"
-                      src={item.image}
-                      alt={item.title}
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center gap-2 z-30">
-                      <a
-                        href={item.github}
-                        target="_blank"
-                        className="p-4 glass-strong  rounded-full hover:bg-secondary-foreground/50"
-                      >
-                        <FaGithub size={"1.5rem"} />
-                      </a>
-                      <a
-                        href={item.link}
-                        target="_blank"
-                        className="p-4 glass  rounded-full hover:bg-secondary"
-                      >
-                        <ArrowUpRight size={"1.5rem"} />
-                      </a>
-                    </div>
-                  </div>
-                  <div
-                    className="absolute inset-0 
-                bg-gradient-to-t from-card via-card/50
-                 to-transparent opacity-60"
-                  />
+                  {/* ===== BROWSER MOCKUP IMAGE SIDE ===== */}
+                  <BlurFade
+                    inView
+                    direction="up"
+                    duration={0.5}
+                    delay={0.05}
+                    className={isEven ? "lg:order-1" : "lg:order-2"}
+                  >
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block glass rounded-2xl overflow-hidden border border-white/10 hover:border-primary/40 transition-all duration-500"
+                    >
+                      {/* Top Browser Bar (3 dots + domain) */}
+                      <div className="flex items-center gap-3 px-4 py-3 bg-white/5 border-b border-white/10">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                        </div>
+                        <span className="text-xs text-muted-foreground tracking-wide truncate">
+                          {item.domain}
+                        </span>
+                      </div>
 
-                  {/* Content  */}
+                      {/* Website Screenshot */}
+                      <div className="overflow-hidden aspect-[16/10]">
+                        <img
+                          className="block w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                          src={item.image}
+                          alt={item.title}
+                        />
+                      </div>
+                    </a>
+                  </BlurFade>
 
-                  <div className="py-8 text-xl px-4">
-                    <div className="flex items-center justify-between ">
-                      <h2 className="text-xl font-semibold group-hover:text-primary transition-colors">
-                        {item.title}
-                      </h2>
+                  {/* ===== PROJECT DETAILS SIDE ===== */}
+                  <BlurFade
+                    inView
+                    direction="up"
+                    duration={0.5}
+                    delay={0.15}
+                    className={isEven ? "lg:order-2" : "lg:order-1"}
+                  >
+                    {/* Eyebrow Category */}
+                    <p className="text-sm font-medium text-primary">
+                      {item.category}
+                    </p>
 
-                      <ArrowUpRight
-                        className="group-hover:translate-x-1 group-hover:translate-y-1  transition-all duration-400  text-muted-foreground group-hover:text-primary"
-                        size={"1.5rem"}
-                      />
-                    </div>
+                    {/* Project Title */}
+                    <h3 className="text-3xl md:text-4xl font-bold text-foreground mt-2">
+                      {item.title}
+                    </h3>
 
-                    <p className="text-muted-foreground text-[16px]">
+                    {/* Niche / Location Subtitle */}
+                    <p className="text-sm text-muted-foreground mt-1">
+                      {item.subtitle}
+                    </p>
+
+                    {/* Short Summary */}
+                    <p className="text-base text-foreground/90 mt-5 leading-relaxed">
                       {item.description}
                     </p>
 
-                    <div className="flex flex-wrap gap-2 text-sm pt-3">
-                      {item.tags.map((tag, index) => (
-                        <p
-                          key={index}
-                          className="inline-block px-3 py-2 rounded-full border border-surface glass text-muted-foreground hover:border-primary/50 hover:text-primary transition-all duration-300"
-                        >
-                          {tag}
-                        </p>
+                    {/* 3 Dash Bullet Highlights */}
+                    <ul className="space-y-2 mt-5 text-sm md:text-base text-muted-foreground">
+                      {item.highlights.map((point, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <span className="text-primary/80 shrink-0">—</span>
+                          <span>{point}</span>
+                        </li>
                       ))}
-                    </div>
-                  </div>
+                    </ul>
+
+                    {/* Tech / Scope Line with Middle Dots */}
+                    <p className="text-xs md:text-sm text-muted-foreground/80 mt-6">
+                      {item.tags.join("  ·  ")}
+                    </p>
+
+                    {/* Visit Site Button */}
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 rounded-lg glass border border-white/15 text-sm font-medium text-foreground hover:border-primary/60 hover:text-primary transition-all duration-300"
+                    >
+                      Visit site
+                      <ArrowUpRight size="1rem" />
+                    </a>
+                  </BlurFade>
                 </div>
               );
             })}
           </div>
+
+          {/* View More Projects CTA -> Scrolls to 8-Store Directory */}
+          <BlurFade inView direction="up" duration={0.5} delay={0.1}>
+            <div className="mt-8 flex justify-center">
+              <Link
+                to="store-directory"
+                smooth={true}
+                duration={600}
+                offset={-100}
+              >
+                <Button
+                  type="button"
+                  className="group inline-flex items-center gap-2.5"
+                >
+                  <span>View More Projects</span>
+                  <ArrowDown
+                    size="1.1rem"
+                    className="transition-transform duration-300 group-hover:translate-y-0.5"
+                  />
+                </Button>
+              </Link>
+            </div>
+          </BlurFade>
         </div>
       </div>
     </section>

@@ -1,14 +1,43 @@
+import { BlurFade } from "@/components/ui/blur-fade";
+
 const experiences = [
   {
-    period: "Oct 2025 — March 2026",
-    role: "Wix Velo Intern",
-    company: "Infinity Code Solutions",
+    period: "Jan 2025 — Present",
+    role: "Senior Shopify Theme Developer",
+    company: "Digital Brains",
     description:
-      "Engineered backend-oriented business logic and structural database workflows using JavaScript. Delivered secure user authentication protocols, custom form validations, and automated email trigger systems while collaborating with a professional engineering team to optimize overall system functionality.",
-    technologies: ["JavaScript", "Wix Velo", "Database", "Authentication"],
+      "Spearheading full-cycle Shopify development, feature rollouts, and zero-downtime deployments across HairMax’s 4-site ecosystem and Venta Super. Act as primary technical lead translating business goals into scalable Online Store 2.0 solutions, optimizing Core Web Vitals and conversion funnels, and managing analytics and attribution pipelines across GA4, GTM, Shopify Custom Pixels, GMC, and Klaviyo.",
+    technologies: [
+      "Shopify Plus",
+      "Online Store 2.0",
+      "Liquid",
+      "JavaScript (ES6+)",
+      "GA4 & GTM",
+      "Custom Pixels",
+      "Klaviyo",
+      "GMC",
+    ],
+    current: true,
+  },
+  {
+    period: "Aug 2022 — Nov 2024",
+    role: "Shopify Theme Developer",
+    company: "Intangible Solutions",
+    description:
+      "Served as a core Shopify developer for Printfresh over an 18-month engagement, building reusable Online Store 2.0 sections, seasonal campaign templates, and custom storefront features. Engineered high-converting landing pages and dynamic JSON templates for Nextrition Pet and Jona Health, translating Figma designs into pixel-perfect, mobile-first storefronts alongside cross-functional agency teams.",
+    technologies: [
+      "Shopify Liquid",
+      "Online Store 2.0",
+      "JSON Templates",
+      "HTML5 & CSS3",
+      "JavaScript (ES6+)",
+      "jQuery",
+      "Third-Party Apps",
+    ],
     current: false,
   },
 ];
+
 const Experience = () => {
   return (
     <section id="experience" className="py-32 relative overflow-hidden">
@@ -21,34 +50,31 @@ const Experience = () => {
         {/* Heading Section */}
         <div className="flex items-center justify-center pt-6">
           <div className="max-w-4xl mb-16 text-center relative">
-            <span
-              className="text-secondary-foreground text-2xl
-      font-medium tracking-wider uppercase animate-fade-in"
-            >
-              Experience
-            </span>
-
-            <h2
-              className="text-4xl md:text-5xl font-bold
-      mt-4 mb-6 animate-fade-in animation-delay-100
-      text-secondary-foreground"
-            >
-              Bridging the gap{" "}
-              <span className="font-serif italic font-normal text-white">
-                {" "}
-                between frontend interfaces and backend logic.
+            <BlurFade inView direction="up" duration={0.5} delay={0.05}>
+              <span className="text-secondary-foreground text-2xl font-medium tracking-wider uppercase">
+                Experience
               </span>
-            </h2>
+            </BlurFade>
 
-            <p
-              className="text-muted-foreground
-      animate-fade-in animation-delay-200 text-sm md:text-xl"
-            >
-              Professional internship experience delivering scalable web
-              development solutions.
-            </p>
+            <BlurFade inView direction="up" duration={0.5} delay={0.12}>
+              <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 text-secondary-foreground">
+                Scaling D2C brands{" "}
+                <span className="font-serif italic font-normal text-white">
+                  with reliable Shopify engineering.
+                </span>
+              </h2>
+            </BlurFade>
+
+            <BlurFade inView direction="up" duration={0.5} delay={0.2}>
+              <p className="text-muted-foreground text-sm md:text-xl">
+                4+ years of Online Store 2.0 architecture, technical leadership,
+                and long-term storefront growth for international e-commerce
+                brands.
+              </p>
+            </BlurFade>
           </div>
         </div>
+
         {/* Timeline */}
         <div className="relative">
           <div className="timeline-glow absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/70 via-primary/30 to-transparent md:-translate-x-1/2" />
@@ -58,8 +84,7 @@ const Experience = () => {
             {experiences.map((exp, idx) => (
               <div
                 key={idx}
-                className="relative top-5 grid md:grid-cols-2 gap-8 animate-fade-in"
-                style={{ animationDelay: `${(idx + 1) * 150}ms` }}
+                className="relative top-5 grid md:grid-cols-2 gap-8"
               >
                 {/* Timeline Dot */}
                 <div className="absolute left-0 md:left-1/2 top-0 w-3 h-3 bg-primary rounded-full -translate-x-1/2 ring-4 ring-background z-10">
@@ -69,7 +94,11 @@ const Experience = () => {
                 </div>
 
                 {/* Content */}
-                <div
+                <BlurFade
+                  inView
+                  direction="up"
+                  duration={0.5}
+                  delay={0.1}
                   className={`pl-8 md:pl-0 ${
                     idx % 2 === 0
                       ? "md:pr-16 md:text-right"
@@ -102,7 +131,7 @@ const Experience = () => {
                       ))}
                     </div>
                   </div>
-                </div>
+                </BlurFade>
               </div>
             ))}
           </div>

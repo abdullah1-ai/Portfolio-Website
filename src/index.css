@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
 
 @theme {
   --color-background: #0f1418;
@@ -234,3 +238,36 @@
     transform: translateX(-50%);
   }
 }
+
+@theme inline {
+  --animate-gradient-text: gradient-text var(--gradient-text-duration, 3s)
+    linear infinite;
+  @keyframes gradient-text {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: 0% 0;
+    }
+  }
+  --animate-shimmering-text: shimmering-text var(--shimmering-text-duration, 2s) ease-in-out calc(var(--shimmering-text-index, 0) / var(--shimmering-text-count, 1) * var(--shimmering-text-duration, 2s) * 0.6) infinite;
+  --animate-shimmering-text-wave: shimmering-text var(--shimmering-text-duration, 2s) ease-in-out calc(var(--shimmering-text-index, 0) / var(--shimmering-text-count, 1) * var(--shimmering-text-duration, 2s) * 0.6) infinite, shimmering-text-wave var(--shimmering-text-duration, 2s) ease-in-out calc(var(--shimmering-text-index, 0) / var(--shimmering-text-count, 1) * var(--shimmering-text-duration, 2s) * 0.6) infinite
+;
+  @keyframes shimmering-text {
+  0%, 24%, 100% {
+    color: var(--shimmering-text-color, var(--color-muted-foreground));
+    }
+  12% {
+    color: var(--shimmering-text-shimmer-color, var(--color-foreground));
+    }
+  }
+  @keyframes shimmering-text-wave {
+  0%, 24%, 100% {
+    scale: 1;
+    translate: 0 0;
+    }
+  12% {
+    scale: 1.04;
+    translate: 0 -0.12em;
+    }
+  }}

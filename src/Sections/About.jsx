@@ -1,128 +1,176 @@
-import { Code2, Monitor, BookOpen, Lightbulb } from "lucide-react";
+import { Code2, Layers, BarChart3, Users, Award } from "lucide-react";
+import { BlurFade } from "@/components/ui/blur-fade";
 
 const About = () => {
+  // Right side ke 4 highlight cards ka data
   const highlights = [
     {
+      icon: Layers,
+      title: "Shopify OS 2.0 Architecture",
+      description:
+        "Building custom themes, modular Liquid sections, and dynamic JSON templates that scale easily.",
+    },
+    {
       icon: Code2,
-      title: "Clean & Reusable Code",
+      title: "High-Converting Storefronts",
       description:
-        "Building clean, organized, and reusable React components for maintainable applications.",
+        "Crafting fast, mobile-first landing pages and smooth checkout flows focused on Core Web Vitals and CRO.",
     },
     {
-      icon: Monitor,
-      title: "Responsive Design",
+      icon: BarChart3,
+      title: "Tracking & Integrations",
       description:
-        "Creating responsive interfaces that provide a smooth experience across different screen sizes.",
+        "Setting up GA4, GTM, Shopify Custom Pixels, Klaviyo, Recharge, and GMC for accurate attribution.",
     },
     {
-      icon: Lightbulb,
-      title: "Problem Solving",
+      icon: Users,
+      title: "Long-Term Brand Leadership",
       description:
-        "Breaking problems into smaller parts and finding practical solutions through understanding.",
-    },
-    {
-      icon: BookOpen,
-      title: "Continuous Learning",
-      description:
-        "Continuously improving my frontend skills and learning modern tools through practical projects.",
+        "4+ years of hands-on delivery, including leading HairMax's 4-site ecosystem and supporting Printfresh.",
     },
   ];
+
+  // Screenshot wale style ki 3-row skills list ka data
+  const techStack = [
+    {
+      label: "Shopify",
+      items:
+        "Shopify, Shopify Plus, Online Store 2.0, Custom Themes, JSON Templates & Schemas, AJAX Cart API, Section Rendering API, Metafields & Metaobjects, Shopify CLI",
+    },
+    {
+      label: "Code",
+      items:
+        "Shopify Liquid, HTML5, CSS3, JavaScript (ES6+), React.js, jQuery, Mobile-First UI, Git & GitHub",
+    },
+    {
+      label: "Tracking & speed",
+      items:
+        "GA4, Google Tag Manager (GTM), Shopify Custom Pixels, Klaviyo, Recharge Subscriptions, Google Merchant Center (GMC), Core Web Vitals, CRO, Technical SEO",
+    },
+  ];
+
   return (
-    <section id="about" className=" my-20 ">
+    <section id="about" className="my-20">
       <div className="container mx-auto px-6">
-        <div
-          className="grid grid-cols-1 lg:grid-cols-2 gap-4
-        "
-        >
-          {/* Left Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          {/* ================= LEFT CONTENT ================= */}
           <div>
-            <h1 className="text-2xl uppercase font-medium tracking-wide text-primary/90 pb-6">
-              About me
-            </h1>
+            {/* Section Title */}
+            <BlurFade inView direction="up" duration={0.5} delay={0.05}>
+              <h1 className="text-2xl uppercase font-medium tracking-wide text-primary/90 pb-6">
+                About me
+              </h1>
+            </BlurFade>
 
-            <h2 className="text-4xl md:text-5xl font-bold leading-tight animate-fade-in animation-delay-100 text-secondary-foreground">
-              Building{" "}
-              <span className="font-serif italic font-normal text-white">
-                {" "}
-                practical experiences.
-              </span>
-            </h2>
-            <div className="flex flex-col gap-4 text-base md:text-lg text-muted-foreground mt-3 animate-fade-in animation-delay-200">
-              <p>
-                I am a Frontend Developer & BS Computer Science graduate with 1+
-                year of experience focused on building responsive, interactive,
-                and user-centric web applications using React and JavaScript.
-              </p>
-              <p>
-                My expertise includes engineering production-ready frontends
-                with robust state management, REST API integration, client-side
-                routing, and structured form validation. Additionally, I bring 6
-                months of professional internship experience managing database
-                structures, user authentication, and core business logic (Wix
-                Velo platforms).
-              </p>
-              <p>
-                I’ve built and deployed several high-impact frontend
-                applications, including:
-              </p>
-              <p>
-                🚀 E-Commerce Platform: Integrated product filtering, search
-                functionalities, responsive cart management, and persistent
-                client-side data.
-              </p>
-              <p>
-                📊 Admin Dashboard: Built scalable reusable components, data
-                charts, fluid layouts, and system theme configurations.
-              </p>
-              <p>
-                🌤️ Weather Dashboard: Engineered real-time geolocation data
-                streams, processing multi-day forecasts and dynamically
-                modifying UI assets via API states.
-              </p>
-              <p>
-                🧠 Quiz Application: Created highly stateful question engines
-                featuring score tracking, dynamic progress indicators, and
-                custom interactive themes.
-              </p>
-              <p className="text-xl font-bold">Key Areas of Expertise</p>
-              <p>⚡ Responsive & High-Performance UI Design</p>
-              <p>⚙️ Component Architecture & State Management</p>
-              <p>🌐 REST API Integration & Async Data Handling</p>
-              <p>🔒 Form Validation & Secure Logical Workflows</p>
-            </div>
+            {/* Main Headline */}
+            <BlurFade inView direction="up" duration={0.5} delay={0.12}>
+              <h2 className="text-4xl md:text-5xl font-bold leading-tight text-secondary-foreground">
+                IT degree,{" "}
+                <span className="font-serif italic font-normal text-white">
+                  e-commerce mindset.
+                </span>
+              </h2>
+            </BlurFade>
 
-            <div className="relative my-5 animate-fade-in animation-delay-300">
-              <div className="glow-div rounded-2xl animate-pulse absolute inset-0" />
-              <div className="glass p-4 text-foreground rounded-2xl relative z-10 ">
-                <p>
-                  💡 Driven to deliver high-quality frontend solutions by
-                  building scalable user interfaces, writing clean code, and
-                  solving complex web development problems.
+            {/* Intro Paragraphs (Screenshot Style) */}
+            <BlurFade inView direction="up" duration={0.5} delay={0.2}>
+              <div className="flex flex-col gap-4 text-base md:text-lg text-muted-foreground mt-5">
+                <p className="text-foreground/90 font-medium leading-relaxed">
+                  I care about the parts of a Shopify store nobody notices until
+                  they cost you sales: page speed, broken tracking pixels, and
+                  checkouts that actually convert.
+                </p>
+
+                <p className="leading-relaxed">
+                  After four years of building and managing live D2C
+                  stores—including leading HairMax’s 4-site ecosystem and
+                  supporting brands like Printfresh—I’d rather build a clean,
+                  scalable solution than patch over a messy theme. Sometimes that
+                  means a full Online Store 2.0 rebuild, sometimes modular landing
+                  pages your marketing team can run solo, and sometimes just
+                  fixing the three things slowing down your funnel.
                 </p>
               </div>
-            </div>
-          </div>
+            </BlurFade>
 
-          {/* Right Content */}
+            {/* 3-Row Tech Stack List (Exact Screenshot Layout) */}
+            <BlurFade inView direction="up" duration={0.5} delay={0.28}>
+              <div className="mt-8 border-t border-white/10">
+                {techStack.map((row, index) => (
+                  <div
+                    key={index}
+                    className="grid grid-cols-1 sm:grid-cols-3 gap-2 py-4 border-b border-white/10 text-sm md:text-base"
+                  >
+                    {/* Left Label */}
+                    <span className="text-muted-foreground font-medium">
+                      {row.label}
+                    </span>
 
-          <div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-              {highlights.map((item, index) => (
-                <div
-                  key={index}
-                  className={`flex flex-col gap-4 glass p-6 md:p-8 rounded-2xl animate-fade-in  animation-delay-${index * 100}`}
-                >
-                  <p className="text-primary bg-primary/10 w-fit p-4 rounded-2xl">
-                    {<item.icon size={"1.5rem"} />}
-                  </p>
+                    {/* Right Skills Text */}
+                    <p className="sm:col-span-2 text-foreground leading-relaxed">
+                      {row.items}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </BlurFade>
+
+            {/* Bottom Glow Glass Box */}
+            <BlurFade inView direction="up" duration={0.5} delay={0.35}>
+              <div className="relative mt-6">
+                <div className="glow-div rounded-2xl animate-pulse absolute inset-0" />
+                <div className="glass p-6 rounded-2xl relative z-10 flex items-start gap-4">
+                  {/* Icon Box (Right side cards jaisa same style) */}
+                  <div className="text-primary bg-primary/10 w-fit p-3.5 rounded-2xl shrink-0">
+                    <Award size="1.5rem" />
+                  </div>
+
+                  {/* Heading + Text */}
                   <div>
                     <p className="text-lg font-semibold text-foreground">
-                      {item.title}
+                      Proven Track Record
                     </p>
-                    <p className="text-muted-foreground">{item.description}</p>
+                    <p className="text-sm md:text-base text-muted-foreground mt-1 leading-relaxed">
+                      4+ years of Shopify & OS 2.0 engineering across 8+ live US &
+                      international D2C stores — focused on clean code, fast load
+                      times, and long-term client retention.
+                    </p>
                   </div>
                 </div>
-              ))}
+              </div>
+            </BlurFade>
+          </div>
+
+          {/* ================= RIGHT CONTENT ================= */}
+          <div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {highlights.map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <BlurFade
+                    key={index}
+                    inView
+                    direction="up"
+                    duration={0.5}
+                    delay={0.15 + index * 0.08}
+                    className="h-full"
+                  >
+                    <div className="flex flex-col gap-4 glass p-6 md:p-8 rounded-2xl h-full">
+                      <div className="text-primary bg-primary/10 w-fit p-4 rounded-2xl">
+                        <Icon size="1.5rem" />
+                      </div>
+                      <div>
+                        <p className="text-lg font-semibold text-foreground">
+                          {item.title}
+                        </p>
+                        <p className="text-muted-foreground mt-1">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  </BlurFade>
+                );
+              })}
             </div>
           </div>
         </div>

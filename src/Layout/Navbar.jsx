@@ -34,7 +34,7 @@ const Navbar = () => {
                 duration={500}
                 offset={-100}>
         <h2 className="inline hover:text-primary hover:border-b-1 border-primary text-white cursor-pointer text-xl font-serif tracking-tight hover:ease-in-out  duration-200">
-          Fahad Abdullah<span className="inline text-primary">.</span>
+          MUHAMMAD ASIM<span className="inline text-primary">.</span>
         </h2>
         </Link>
         <div className="hidden md:flex">
